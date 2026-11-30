@@ -7,6 +7,7 @@
     :studentSpaces="studentSpaces"
     :spaceStyles="spaceStyles"
     :isDarkMode="isDarkMode"
+    @paletteChange="colourBlindMode = $event"
     @openBuildingModal="openBuildingModal"
     @openSpaceModal="openSpaceModal"
     @openLegendModal="legendModalOpen = true"
@@ -110,7 +111,7 @@
         </div>
     </div>
 
-    <Legend :displayModal="legendModalOpen" :spaceIcons="spaceStyles" @close-modal="legendModalOpen = false"></Legend>
+    <Legend :colourBlindMode="colourBlindMode" :displayModal="legendModalOpen" :spaceIcons="spaceStyles" @close-modal="legendModalOpen = false"></Legend>
 
 </div>
 </template>
@@ -287,6 +288,7 @@ export default {
                 footer: '',
             },
             isDarkMode: false,
+            colourBlindMode: false,
         }
     },
     mounted() {

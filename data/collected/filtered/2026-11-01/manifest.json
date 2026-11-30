@@ -1,0 +1,667 @@
+{
+  "date": "2026-11-01",
+  "sessions": 130,
+  "payload_records": 52386,
+  "sources": [
+    {
+      "file": "sessions/session_20261101_153215.json",
+      "sha256": "70c950c0222a75884c16b34aff1d5b3122182279c88971cd9afcad1fd14dd949",
+      "payload_records": 404
+    },
+    {
+      "file": "sessions/session_20261101_153222.json",
+      "sha256": "77b37a0c3111350fcc91264249a16421d464b0284bade6e052eb7683e7d3a05a",
+      "payload_records": 400
+    },
+    {
+      "file": "sessions/session_20261101_153224.json",
+      "sha256": "af4b03fac046d103ebc3eb8d1d87d76d614d9528491f86115bd6b6c298069088",
+      "payload_records": 401
+    },
+    {
+      "file": "sessions/session_20261101_153236.json",
+      "sha256": "4b4f98f08278ece5790d5da60873404dc1e69b0d4a21952d1e54f2e4f6cce204",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153239.json",
+      "sha256": "3bd52a3e8f1b62b30ddca55845d16a992c01d84b9c130cdc55d02dc592494d5b",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153244.json",
+      "sha256": "35123f9dd57f1bf3c2b127314402b49ae736e748edcbdd1ec4da276b299902b6",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153250.json",
+      "sha256": "602eb72a824e1f254ad3faaae84db7ebae565583770f792c494488947349bcf8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153255.json",
+      "sha256": "0d0aa9fb4f88545d7b070275516e9af36e651b8a2b06bfc7dae0390977b5f931",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153325.json",
+      "sha256": "9953eb0d56f640cad4f74ab7d02b556140ea33c956ea7194ef37d854b2b025af",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153333.json",
+      "sha256": "ab2eefbbe1cfd1c44d0e5947df2e6eac2079743c18c9e0920e34b253acf3d2ca",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153335.json",
+      "sha256": "07ab6a47f8f2440f299348c6f9d44385d39f0c8cc39294ad032117d9f7adcb49",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153340.json",
+      "sha256": "b045e60b3fe663b54d9b142768d92070f71290c53a55fb336ef1414c21a1d8e5",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153345.json",
+      "sha256": "735c0aa72f21644d56cf65064001196ad7437f0ace96eb99af7ef7f55b65cc83",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153350.json",
+      "sha256": "2934f0c594e380f6264c9798ac60786e069fd87c690d524d61cbff98bb639e9c",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153355.json",
+      "sha256": "1974781a2adcecadb879bf44c737f6fb34862e0239278aa1ccf19799ebc1da80",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153406.json",
+      "sha256": "1b65f0c0ea8280e72e475a8febdd54bf206220814524d6c8005a673d29e604a3",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153407.json",
+      "sha256": "402c395e91836b0091664a22c30b8c6b60d5c6ce5b6af0d06810da80a684e867",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153416.json",
+      "sha256": "ebc1d98bafe1fe809553edc7aa8192a075505a8941742f8864c8ac3e3352b1ad",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153417.json",
+      "sha256": "40a2d7df23c1756c79aea4e796f01830e090ce98630a65289934b936f1447ac0",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153435.json",
+      "sha256": "81cde35e1ef7baa1f1a38b084c34e60e622a69f475ee9c6304f68ff36e7f937e",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153440.json",
+      "sha256": "cb527680f608d3e768173e2586680c3656bc46cc2009ef992cefc0dbe2566c13",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153448.json",
+      "sha256": "22a707ae12bb35491ed6b3eda82f453f2efc619f161a2e62246f92ecd2584e23",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153450.json",
+      "sha256": "1cc0b53b824d76882078e43d4be259ce25d13ad5cf96e278a94b46338a763caf",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153455.json",
+      "sha256": "fb52e1830151dee056dde241b5c770ea8cdb68f830c322caaca1ba66813f4d2c",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153500.json",
+      "sha256": "f229c79f1d7f40f67dc15d9cd74cb73d7ce2db3d511e920564018dc81af42fa5",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153505.json",
+      "sha256": "f371ec2ef222fc6e4368c6e302c73b221a95c857476182e5c42e8a5193047e92",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153510.json",
+      "sha256": "c52225d26c2a2931dd0905e6eaa8994357ef10fd00fe7eb55af488185a8bd0e8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153515.json",
+      "sha256": "751e0f58c19c01419d538783a28784d152b52f3781b0844796f5d3967a52bff3",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153520.json",
+      "sha256": "78d8b12243ed04d241498a299ed6af5962a03124332ec8f9505ab0a26ec09260",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153525.json",
+      "sha256": "459f6a0aae38d48b9c40dac5daf93297716de98d0edeaa8b4d1c9624d39f5e20",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153530.json",
+      "sha256": "8a42446ae04e836a9cdf4371c5371615084f582bce449c055c365fdb20e5572a",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153535.json",
+      "sha256": "93509ab09069d8a3834a869446a4951ca6b47742aecd093817d61aa6bf8309bb",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153540.json",
+      "sha256": "22029bfd550aed4d9dcb587f6a84c795ae629fdb3aa4cb49ba60e33d206d95de",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153545.json",
+      "sha256": "1a9ee53a636c33e5443759d41fc4622b973343f853d3294601f2e2a5bef9d4be",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153550.json",
+      "sha256": "9e0ffb3f4d4266ad97e6d64dc53f3a338ab73649fd303c540e5cda1f2e0b76c8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153555.json",
+      "sha256": "9b0b4ffd400be70447a1b8f3d80f7585da5ba5c75c56f2fd852ffd9f12b0c223",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153600.json",
+      "sha256": "892969d724701919a044eb3196b94b6bd57d181935165190467f74419a659fa2",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153605.json",
+      "sha256": "710fa7837e5b2b861a57c9b583672f9c65daf8158f57833ba82770be64f4fa89",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153610.json",
+      "sha256": "1f94c627faf11188716dc9b54109eceadefba66b81e3e264fd25988eb64e102b",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153615.json",
+      "sha256": "5bcdb14ec0da397edb504e4d09041bd470c2ce4e34e59793ec16cf294b4c897f",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153620.json",
+      "sha256": "55401f2108350354ed1bcbae5122c5f882040170ec6465b3238cd62ffcae6533",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153625.json",
+      "sha256": "f0f135d3ec199efd67274dbe38c065afe891d20228785184c067d4c1b4f5dee5",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153630.json",
+      "sha256": "cad170b291c02c56301270c17acf7ab61559894c487269df8a4299b2f34d3704",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153635.json",
+      "sha256": "bb6da5c8f9c2a28d21dd1701715ab55feb560a0507b3b7ffba5ba862c3b1e4e8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153640.json",
+      "sha256": "8a733a5247ab547da1cf056caaa116cf66e72e6316784474e042f2cfdbc9b7a8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153645.json",
+      "sha256": "221ffce234cb2e02f87ae8a391c92c7a76a636bd976b52954421b54e25d8f94f",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153650.json",
+      "sha256": "1ead9ec53e398dfa9262ad5d96e1b6fe65391bef819b790e1232ae991bd165f3",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153655.json",
+      "sha256": "9446c049fb7ad2a96fa2d1128e1f38f12715a4fdc43049549db1a80cb57a4977",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153700.json",
+      "sha256": "722f14bcb33b83baa85adee926859f56e8cc92577aa8defcb44790f51d0edd82",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153705.json",
+      "sha256": "65ae8b3b9682ef906981a45b886938d8f6d357007c0d41df6d733e7251f6cf1b",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153710.json",
+      "sha256": "23265f474402a608c396e92df26d572d9b7c36931df6af67c07f42b70d14c240",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153715.json",
+      "sha256": "d46573ba1ea0adcd97194edaa795f4bb39969cfb6c8d96b9ee1d4f0bbae942bd",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153721.json",
+      "sha256": "969c69a7bd14d25afe88ab3c64afac57387018ee217102c38b18e770aa66698a",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153726.json",
+      "sha256": "f2e4d8adebc32632c66eee5d4ae5b8c41fd12b7cfbc16673932bcdf55b6c3c46",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153731.json",
+      "sha256": "a8cb11381698506beaba0deac9db8b4469599ea8f02ca99f92bf9b1576fdcfcd",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153736.json",
+      "sha256": "72f1c6c97a451c8e3849b490d7a652ebccbf647cd9c5583dc2b52aa03398cc12",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153741.json",
+      "sha256": "22c94016e7128569c35fa4f0d8183c352013a7416034941934f670e17ed5f38b",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153746.json",
+      "sha256": "6ca4a8716eaebbf32349d3748792c32fc7f430addf5701b47466c212e89503f8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153751.json",
+      "sha256": "d347de15b24366c8ba4555a4417f9fa8ffd47b4d3f52d7ececf530a6b61a7086",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153756.json",
+      "sha256": "ee907f083a9438040ea197d13bbaa7b69bd0351824b772892ca06c9a270a5335",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153801.json",
+      "sha256": "8596019b50cdc047df8fd2459617e84855c9d5f989ab8b4a53fa9b314a399016",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153806.json",
+      "sha256": "5c3f9bfa34634cbabd1e7421bac99d2759ccd03fbadc0a241defb332697aed2a",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153811.json",
+      "sha256": "c643c37add6c7cb8a5c8392b376d557066e3a33c6408c836a65abe949feef423",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153816.json",
+      "sha256": "3d0c32e62133c7b41d334a260615ca318556726ccb1c57818174db8dbcba743d",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153821.json",
+      "sha256": "09ed2f42f54ced1da3a6ddbbb4739fd15a83730fa6f5a23c7ddeceeba17b8509",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153826.json",
+      "sha256": "a78d78e3cd65d57778210c2fab52be5c80ac3e781151650cbca21b863c437f82",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153831.json",
+      "sha256": "ccf1417b24ddef3ba46972fcd89922c7576c0cded6b3666cc6ab31f6af0d4d4c",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153836.json",
+      "sha256": "3b776c38b2ba34850bab9f4091a4c5ae3093ece155b12ecb3e1f87ffb13e152c",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153841.json",
+      "sha256": "26b7bab2a5581f628d281f15095e921feeaf8e3eb6a2cb54f81aa9fc4c9a6919",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153846.json",
+      "sha256": "40c388ae7cfb6c536cc418567dc86bddbf469266a62957e37c070742d3ea4db8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153851.json",
+      "sha256": "da79ec10e1560548ca5d319a1a9ab4b3983bd771ad53fb133d3de29b88c34ac3",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153856.json",
+      "sha256": "87c85b7e6fe36d4f75bcfbe37458431ff712b72528f62647869347f358abb40b",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153901.json",
+      "sha256": "b85b74df4749694cdee7faf64d1f255a288b0c1115aea5f1d81ffa812b92a672",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153906.json",
+      "sha256": "653dddb6007d97f022e2a299ce661250dbfdd7be24065640be43a44b82a18085",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153911.json",
+      "sha256": "47802d5b264eb040d5ab8cb4f8754eceabc43b3d3ee0c040e8023212f50c174b",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153916.json",
+      "sha256": "3cb6be99449631f87539736cbf632991bc51e9169201bb8d02d982d3bcb03e98",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153921.json",
+      "sha256": "93cf47de725c60c2b52507af262582ef14b44b6cc448d13ee84530244f83bab6",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153926.json",
+      "sha256": "d96b42a633369fdd575825f0935ab5e16fcc70e403131a316744a23a75cdf423",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153931.json",
+      "sha256": "91c5214748849282cc50b01d2bf6959ad86c24259ca902e2baecd3006d558502",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153936.json",
+      "sha256": "9c924f51ce592942c9e59cfd105676bd7c4adf208046db96349a41bf82fe2caa",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153941.json",
+      "sha256": "b605f0d9702be59abe1d990b95c4ae5496aad6d4e7c8625e3d290e407a0819ff",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153946.json",
+      "sha256": "7e5d98deb2b6756e36c217e3b21c73dbf1c5c25e5ec88805997c19825075d500",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153951.json",
+      "sha256": "21cdb3bcf0f521b1b37ee18cba462dad02fc95a6ef9942f1f899845e6c0d7977",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_153956.json",
+      "sha256": "743c1baa53e72a2502c077fc9b6c5c8f361e5f32792eadc81dd0fb8abfb623c3",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154001.json",
+      "sha256": "29118dae0ed511d174e3b8875be119cf2e8f3289a5efff50b8d347c99552d5bb",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154006.json",
+      "sha256": "0a5a95f370e7c417ed17753a666c4d6011da8f35832e2ce307b2ee865cf2dee9",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154011.json",
+      "sha256": "03f6f9477d687a8d26789ce48d55c2e61e9c3329cbcdc8007abe0bbd24b0e431",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154016.json",
+      "sha256": "10edb46ef67d7a6a5e56afa3ad5d61637172313c1cc40e932185859c276814ea",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154021.json",
+      "sha256": "d43d298c4864f24081e558b042bada929463e2d65939f9bb1fb28f9147082d22",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154026.json",
+      "sha256": "b6c41ce818037efefdd1d88ad694df3524ad5e59ff9c536a2b25aa6da6968fc0",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154031.json",
+      "sha256": "1948e7150df91549dcc79f01de12a99f7eeffb834af0b78744d0b10e6c8db1ba",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154036.json",
+      "sha256": "c1189461e22c847492352fce343f6264b013c6bd563ca6b469eed313b652cd08",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154041.json",
+      "sha256": "6c087606217264b1462ffcdfd8e81ccd95bde3eca44aeb92c905c851620a8e24",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154046.json",
+      "sha256": "21c635520c3d0837ebd66c06ead36b42d5fc5cd5d149c83981890eef3150269d",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154051.json",
+      "sha256": "2139a3c64ddd34e5716bbcd918f8755835733b79e7b3dc6366d6216744d938d1",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154056.json",
+      "sha256": "8a7a0f6f5b3b05fa213dda1b49ad7bbc9fe16a8806334560a89371f53a2e8550",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154101.json",
+      "sha256": "203479270202439a6a81777a3468d0a8686078e6e93506b8d83372c5653552fb",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154106.json",
+      "sha256": "1572ffbc74bbb235d6e11b5f4866462f1b09809757e986c220f68a217889ab14",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154111.json",
+      "sha256": "5e491c8db7077300e97e0fe8d308ba5a238930bfd61b1d951329e1eab9813e53",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154116.json",
+      "sha256": "1abcb7407427ed32a7e47270d8af4fde636fd96496eb2aa478becd2a28e97e7c",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154121.json",
+      "sha256": "1ed43136f2cea46b41298b2cff147e7742585542774918e5085df4e9d51207c6",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154126.json",
+      "sha256": "8d6d36639f56708fa7085bc9547f7d99207fe73e71b268006aa28bb70892d3e8",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154131.json",
+      "sha256": "95885339079596390a88b3697819bebf2012786f8602a522bc998cc04adc210d",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154136.json",
+      "sha256": "7b883776c816b4e157a986e6c2bf059302df27706208d53211d8881fae90a5e5",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154142.json",
+      "sha256": "a0c5b9ca33ab8f76c594f71caba74a5da4c3570c20a9058bfc400a86bb37b169",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154146.json",
+      "sha256": "f48fbca84cdc140b714513ec05063f4875273f5145641873c1689fd65f7bf86f",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154152.json",
+      "sha256": "5f31892bdf5be06a30f758bfc670d2226bab96527239488ea32807807da18a50",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154157.json",
+      "sha256": "104e260157d0bb66bf7434119ee5a021f1cd19330b2a4093f5229e5265c20041",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154202.json",
+      "sha256": "ab36268c3b58c44b2e9133c58f3b952977e2385b45fc6b71c81a1061748a75aa",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154207.json",
+      "sha256": "502c6b126be1c39af9dbbeb28f991a2d6dffb85f6c43d6798e4cb62b32a44b25",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154212.json",
+      "sha256": "7310a71ed8123b910080a3d1f9c439dc5ba6a0bb427da9bc783663d7d37d71fe",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154217.json",
+      "sha256": "56cc061796a95396af2586e2f3de3a83b7fbea742ba32a180f445ebb00370e11",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154222.json",
+      "sha256": "d0e9587c5051a4daa9bf21596a1cb851b9c846763480321963eee6a0534c0981",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154227.json",
+      "sha256": "a5aa77dccde81532af9e444785360722b371c90188d626fab3875738b906b3c2",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154232.json",
+      "sha256": "876e355bec11da1175219d9dcc42889b0831c946bd9458e045dc8c301549caf4",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154237.json",
+      "sha256": "1971c99ea28f9849a9c691d7f66d767d87d44e7de9da9d7e35a8408d4188d93a",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154242.json",
+      "sha256": "ccd3f11cf089a1effbbe66fb352762593736d4b0dc948fc7a75c51b78c9bfcf9",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154247.json",
+      "sha256": "c9cabb65db94b0bc906e5d479c89768c8ce8e5a1acaf59cf8dd46bb8ddd55238",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154252.json",
+      "sha256": "ce6d8af0a82e5b09145515721a03ce64d1c467b752ba4dd9a30dc0299a636638",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154257.json",
+      "sha256": "9fef4d7093016f1d10df8439eb246ed729509c1071b26f4008730d2344ca9ace",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154302.json",
+      "sha256": "7443d0e8279a5b91368013db22287928a4884da834437feb0e0a1d12859c3574",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154307.json",
+      "sha256": "6102699f9e27ce7abae19b60647c978769ced5ed2b0e8ab3eb27b14afdc16bda",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154312.json",
+      "sha256": "7037039774b38c236298406b3638fdd90bbdd27057d47bc15c314ccd3dc6e0b5",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154317.json",
+      "sha256": "1b89441e5965aca01f9ed62642c3d4dbb5e39c1e4de493c524570a43f0c5fafc",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154322.json",
+      "sha256": "2bb9f00199f49c9961f96b2012ae7db3d30752ccfcbec33e96eb52f2bb7c514e",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154327.json",
+      "sha256": "cbfabd21b8bb6550cb82436a6d47c70ac303e1b7d095bd1c37a4e42f9926364f",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154332.json",
+      "sha256": "e3005eb4b2b02fcb81e6ffd31e974068fc0e9e3ea8f7d2e1af6638aeb2b714d7",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154337.json",
+      "sha256": "30e855459d579bad6d42b04490381d8612478d670eb08d4416d69b4eecc2822a",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154342.json",
+      "sha256": "a87e47cbb467e1f59476ed5e29dd45b8cc126424aa45bcc87615215366980c66",
+      "payload_records": 403
+    },
+    {
+      "file": "sessions/session_20261101_154347.json",
+      "sha256": "99042b2f5c5fb1747d62fa7396b1632580c13be0d56b4750592c26d05683073b",
+      "payload_records": 403
+    }
+  ],
+  "sensors": {
+    "accelerometer": {
+      "file": "sensors/accelerometer.json",
+      "records": 51871
+    },
+    "location": {
+      "file": "sensors/location.json",
+      "records": 515
+    }
+  }
+}

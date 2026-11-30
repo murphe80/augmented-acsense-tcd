@@ -1,5 +1,9 @@
 <template>
     <div id="map"></div>
+    <div v-if="transportError" class="transport-error alert alert-warning" role="status">
+        Transport stops could not be loaded.
+        <button type="button" class="btn btn-sm btn-outline-dark ms-2" @click="loadTransportStops">Retry</button>
+    </div>
 </template>
 
 <script>
@@ -7,6 +11,11 @@ import L from 'leaflet';
 // import "leaflet/dist/leaflet.css";
 import '~/assets/css/leaflet.css'
 import * as protomapsL from 'protomaps-leaflet';
+import { markRaw } from 'vue';
+import { addTransportLayer } from '~/utils/transportLayer.js';
+import { addWheelchairRouteControl } from '~/utils/wheelchairRouteControl.js';
+import { accessibleCampusSvg, accessibleSpaceIcon } from '~/utils/mapPalette.js';
+import { campusSvgOverlay } from '~/utils/campusOverlay.js';
 
 export default {
     props: {
@@ -39,6 +48,15 @@ export default {
     data() {
         return {
             map: null,
+            colourBlindMode: false,
+            paletteMarkers: [],
+            layerControl: null,
+            overlayAbort: null,
+            mapResizeObserver: null,
+            transportAbort: null,
+            transportCleanup: null,
+            transportError: false,
+            routeCleanup: null,
             flyOvers_objects: [],
             studentSpaces_objects: [],
             buildings_objects: [],
@@ -57,7 +75,42 @@ export default {
         this.initMap();
     },
 
+    beforeUnmount() {
+        this.overlayAbort?.abort();
+        this.mapResizeObserver?.disconnect();
+        this.transportAbort?.abort();
+        this.transportCleanup?.();
+        this.routeCleanup?.();
+        this.map?.off('palettechange');
+        const map = this.map;
+        this.map = null;
+        map?.remove();
+    },
+
     methods: {
+        setColourBlindMode(enabled) {
+            this.colourBlindMode = enabled;
+            this.map.getContainer().classList.toggle('colour-blind-map', enabled);
+            this.overlays_objects.forEach(layer => {
+                if (layer.paletteUrls) layer.setUrl(layer.paletteUrls[enabled ? 1 : 0]);
+            });
+            this.buildings_objects.setStyle(this.buildingStyle);
+            this.paletteMarkers.forEach(({marker, original, accessible}) => marker.setIcon(enabled ? accessible : original));
+            this.map.fire('palettechange', {enabled});
+            this.$emit('paletteChange', enabled);
+        },
+        async loadTransportStops() {
+            this.transportAbort?.abort();
+            this.transportCleanup?.();
+            this.transportError = false;
+            const controller = new AbortController();
+            this.transportAbort = markRaw(controller);
+            try {
+                this.transportCleanup = await addTransportLayer(this.map, this.layerControl, controller.signal);
+            } catch (error) {
+                if (error.name !== 'AbortError') this.transportError = true;
+            }
+        },
         async initMap() {
 
             // Wait for the div to exist
@@ -123,7 +176,9 @@ export default {
 
             // console.log('map', map);
 
-            this.map = map;
+            this.map = markRaw(map);
+            this.mapResizeObserver = markRaw(new ResizeObserver(() => map.invalidateSize({pan:false})));
+            this.mapResizeObserver.observe(map.getContainer());
 
             // Build the map features
             this.addJumpArrows();
@@ -132,6 +187,8 @@ export default {
             this.addZoomHandling();
             this.addStudentSpaces();
             this.addControlButtons();
+            this.loadTransportStops();
+            this.routeCleanup = addWheelchairRouteControl(map);
 
             // Check if there's a building in the URL, and if so, fly to it
             this.checkForBuildingOrSpaceInURL();
@@ -194,20 +251,29 @@ export default {
         },
 
         // Add the overlays to the map eg main campus
-        addOverlays() {
-            // Go through each overlay and add it to the map
-
-            let darkmode = this.isDarkMode;
-            this.overlays.forEach(overlay => {
-                // If the user is in darkmode, add the dark version of the overlay, if it exists
-                if (darkmode && overlay.url_dark != null){
-                    this.overlays_objects.push( L.imageOverlay(overlay.url_dark, overlay.bounds).addTo(this.map) );
+        async addOverlays() {
+            this.overlayAbort?.abort();
+            const controller = new AbortController();
+            this.overlayAbort = markRaw(controller);
+            await Promise.all(this.overlays.map(async overlay => {
+                const url = this.isDarkMode && overlay.url_dark != null ? overlay.url_dark : overlay.url;
+                let layer;
+                try {
+                    if (/\.svg(?:[?#]|$)/i.test(url)) {
+                        const response = await fetch(url, {signal:controller.signal});
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        const source = await response.text();
+                        layer = campusSvgOverlay(source, overlay.bounds);
+                        layer.paletteUrls = [layer._url, campusSvgOverlay(accessibleCampusSvg(source), overlay.bounds)._url];
+                        layer.setUrl(layer.paletteUrls[this.colourBlindMode ? 1 : 0]);
+                    } else layer = L.imageOverlay(url, overlay.bounds);
+                } catch (error) {
+                    if (controller.signal.aborted) return;
+                    console.error('Campus overlay:', error);
+                    layer = L.imageOverlay(url, overlay.bounds);
                 }
-                // Otherwise, just add the default (lightmode) overlay
-                else {
-                    this.overlays_objects.push( L.imageOverlay(overlay.url, overlay.bounds).addTo(this.map) );
-                }
-            });
+                if (!controller.signal.aborted && this.map) this.overlays_objects.push(markRaw(layer.addTo(this.map)));
+            }));
         },
 
         // Initialise handling of zoom for label management
@@ -334,8 +400,8 @@ export default {
             // console.log(layer);
 
             // Precalculate the styles, to avoid the issue with 'this'
-            let highlightStyle = this.highlightFeature();
-            let buildingStyle = this.buildingStyle(feature);
+            let highlightStyle = () => this.highlightFeature();
+            let buildingStyle = () => this.buildingStyle(feature);
             
             // Localise the emitSpaceHover and emitSpaceUnhover functions, to avoid hassle with the 'this' keyword
             let emitSpaceHover = this.emitSpaceHover;
@@ -348,7 +414,7 @@ export default {
                     // layer.bringToFront();
                 }
                 // console.log("Mouseover event on " + building.canonical)
-                e.target.setStyle(highlightStyle);
+                e.target.setStyle(highlightStyle());
 
                 // Add a popup of the building name
                 emitSpaceHover(building.name);
@@ -356,7 +422,7 @@ export default {
 
             layer.on('mouseout', function(e) { 
                 // Reset the style, otherwise it will stay highlighted
-                layer.setStyle(buildingStyle);
+                layer.setStyle(buildingStyle());
                 emitSpaceUnhover();
             });
         },
@@ -487,10 +553,10 @@ export default {
             if (highlight == feature.properties.canonical){
 
                 return {
-                    fillColor: "#E53397",
+                    fillColor: this.colourBlindMode ? '#D81B60' : '#E53397',
                     weight: 1,
                     opacity: 1,
-                    color: '#E53397',
+                    color: this.colourBlindMode ? '#D81B60' : '#E53397',
                     dashArray: '0',
                     fillOpacity: 0.5,
                     noClip:true
@@ -498,7 +564,7 @@ export default {
             }
 
             return {
-                fillColor: this.isDarkMode ? '#5f5a95' : '#0087A2',
+                fillColor: this.colourBlindMode ? '#A6A6A6' : this.isDarkMode ? '#5f5a95' : '#0087A2',
                 weight: 1,
                 opacity: 0,
                 color: '#FCE891',
@@ -512,8 +578,8 @@ export default {
         highlightFeature() {
             return {
                 weight: 5,
-                color: '#E53397',
-                fillColor: '#E53397',
+                color: this.colourBlindMode ? '#D81B60' : '#E53397',
+                fillColor: this.colourBlindMode ? '#D81B60' : '#E53397',
                 fillOpacity: 1,
                 opacity: 0.5
                 
@@ -598,6 +664,10 @@ export default {
                     });
                 }
 
+                const categoryIndex = area_types.findIndex(type => type.category == area.type);
+                const accessible = accessibleSpaceIcon(L, myIcon, categoryIndex);
+                this.paletteMarkers.push({marker: markRaw(marker), original: markRaw(myIcon), accessible: markRaw(accessible)});
+                if (this.colourBlindMode) marker.setIcon(accessible);
                 if (styled_label in areas_sorted){
                     areas_sorted[styled_label].push(marker);
                 }
@@ -664,9 +734,33 @@ export default {
 
             let layers = L.control({position:"topright"});
     
-            layers = L.control.layers(null, this.studentSpaces_objects);
+            const labelledGroups = {};
+            Object.entries(this.studentSpaces_objects).forEach(([label, group], index) => {
+                const original = document.createElement('span');
+                original.className = 'default-layer-label';
+                original.innerHTML = label;
+                const accessible = document.createElement('span');
+                accessible.className = 'accessible-layer-label';
+                accessible.textContent = `${index + 1} · ${this.spaceStyles[index].category}`;
+                labelledGroups[original.outerHTML + accessible.outerHTML] = group;
+            });
+            layers = L.control.layers(null, labelledGroups);
             
             layers.addTo(this.map);
+            this.layerControl = markRaw(layers);
+            // Keep the preference outside the overlay list that Leaflet rebuilds
+            // when asynchronously loaded layers (such as transport) are added.
+            const paletteLabel = document.createElement('label');
+            paletteLabel.className = 'palette-switch';
+            const paletteSwitch = document.createElement('input');
+            paletteSwitch.type = 'checkbox';
+            paletteSwitch.setAttribute('role', 'switch');
+            paletteSwitch.checked = this.colourBlindMode;
+            paletteSwitch.addEventListener('change', () => this.setColourBlindMode(paletteSwitch.checked));
+            const paletteText = document.createElement('span');
+            paletteText.textContent = 'Colour-blind-friendly palette';
+            paletteLabel.append(paletteSwitch, paletteText);
+            layers.getContainer().querySelector('.leaflet-control-layers-list').append(paletteLabel);
         },
 
         // Add anciallary buttons to the UI
@@ -864,7 +958,43 @@ export default {
 #map {
     height: 100dvh; /* dvh is important for some reason. Leaflet really doesn't like vh */
 }
+.leaflet-control-layers .palette-switch { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #ccc; cursor: pointer; }
+.palette-switch input { appearance: none; -webkit-appearance: none; flex: 0 0 36px; width: 36px; height: 22px; margin: 0; border: 1px solid #666; border-radius: 12px; background: #767676; cursor: pointer; position: relative; }
+.palette-switch input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: white; }
+.palette-switch input:checked { background: #004D40; border-color: #004D40; }
+.palette-switch input:checked::before { transform: translateX(14px); }
+.palette-switch input:focus-visible { outline: 3px solid #1E88E5; outline-offset: 3px; }
+@media (forced-colors: active) {
+    .palette-switch input { background: Canvas; border-color: ButtonText; }
+    .palette-switch input::before { background: ButtonText; }
+    .palette-switch input:checked { background: Highlight; border-color: Highlight; }
+    .palette-switch input:checked::before { background: HighlightText; }
+}
+.transport-layer-swatch { background-color: #1769aa; }
+.colour-blind-map .transport-layer-swatch { background-color: #004D40; }
+.accessible-layer-label { display: none; }
+.colour-blind-map .default-layer-label { display: none; }
+.colour-blind-map .accessible-layer-label { display: inline; }
+.accessible-space-symbol { display: block; position: relative; width: 50px; height: 50px; }
+.accessible-space-symbol img { width: 100%; height: 100%; filter: grayscale(1); }
+.accessible-space-symbol b { position: absolute; right: -3px; bottom: -3px; background: var(--category-colour); color: white; border: 2px solid #222; border-radius: 50%; width: 24px; height: 24px; text-align: center; font: bold 14px/20px sans-serif; text-shadow: 0 1px 2px #000; }
+.accessible-space-symbol[style*="FFC107"] b { color: #111; text-shadow: none; }
+.colour-blind-map .transport-stop-marker span { background: var(--accessible-colour) !important; color: white; }
+.leaflet-map-pane .campus-svg-overlay { overflow: hidden; z-index: 1; }
 
+.wheelchair-routing { background: #fff; color: #17324d; border-radius: 8px !important; padding: 10px; width: min(270px, calc(100vw - 90px)); box-shadow: 0 2px 12px #0002; }
+.wheelchair-routing button { font: 600 14px/1.3 system-ui, sans-serif; border-radius: 5px; padding: 9px 11px; cursor: pointer; }
+.route-draw-button { width: 100%; background: #173c66; color: #fff; border: 1px solid #173c66; }
+.route-draw-button[aria-pressed="true"] { background: #fff; color: #173c66; }
+.wheelchair-routing .route-status { font: 12px/1.5 system-ui, sans-serif; margin: 8px 0 0; }
+.route-roughness { margin-top: 10px; padding-top: 8px; border-top: 1px solid #dce3ea; font: 12px/1.5 system-ui, sans-serif; }
+.route-roughness-row { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
+.route-roughness-swatch { width: 16px; height: 6px; border: 1px solid #526477; border-radius: 3px; }
+.route-roughness-distance { margin-left: auto; font-variant-numeric: tabular-nums; }
+.route-clear-button { margin-top: 8px; border: 1px solid #a6b4c4; background: #f6f8fa; color: #173c66; }
+.drawing-wheelchair-route, .drawing-wheelchair-route .leaflet-interactive, .drawing-wheelchair-route .leaflet-marker-icon { cursor: crosshair !important; }
+.drawing-wheelchair-route { touch-action: none; }
+.route-endpoint-label { font-weight: 800; color: #173c66; }
 /* Style the attribute pane for dark mode */
 @media screen and (prefers-color-scheme: dark) {
     .leaflet-control-attribution {
@@ -947,5 +1077,10 @@ export default {
 }
 
 
+
+</style>
+
+<style scoped>
+.transport-error { position: absolute; top: 5rem; left: 1rem; z-index: 1000; max-width: 25rem; }
 
 </style>

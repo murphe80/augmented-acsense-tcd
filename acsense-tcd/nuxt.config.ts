@@ -26,6 +26,7 @@ export default defineNuxtConfig({
             link: [{ rel: 'icon', type: 'image/svg', href: '/TCDSenseMapFavicon.svg' }]
         }
     },
+    nitro: { serverAssets: [{ baseName: 'transport', dir: './data' }] },
     runtimeConfig: {
         // Will be available in both server and client-side
         public: {
@@ -35,6 +36,10 @@ export default defineNuxtConfig({
             supabaseKey: process.env.NUXT_SUPABASE_KEY,
             version: pkg.version,
         },
+        gtfsKey: process.env.NUXT_GTFS_KEY || '',
+        gcsBucket: process.env.NUXT_GCS_BUCKET || '',
+        gcsKeyFile: process.env.NUXT_GCS_KEY_FILE || '',
+        gcsCredentialsJson: process.env.NUXT_GCS_CREDENTIALS_JSON || '',
         // Only available serverside
         plausibleAPIKey: process.env.NUXT_PLAUSIBLE_KEY,
         supabaseServiceKey: process.env.NUXT_SUPABASE_SERVICE_KEY,

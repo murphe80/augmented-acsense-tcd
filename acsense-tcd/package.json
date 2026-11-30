@@ -15,7 +15,10 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "start": "node .output/server/index.mjs",
-    "gentypes": "supabase gen types typescript --local > acsense-tcd/assets/types/supabase_types.gen.ts"
+    "gentypes": "supabase gen types typescript --local > acsense-tcd/assets/types/supabase_types.gen.ts",
+    "predev": "python3 ../utils/data_collection/build_surface_paths.py && python3 ../utils/routing/build_network.py",
+    "prebuild": "python3 ../utils/data_collection/build_surface_paths.py && python3 ../utils/routing/build_network.py",
+    "pregenerate": "python3 ../utils/data_collection/build_surface_paths.py && python3 ../utils/routing/build_network.py"
   },
   "devDependencies": {
     "@nuxt/content": "^2.10.0",
@@ -35,6 +38,7 @@
   },
   "dependencies": {
     "@geoman-io/leaflet-geoman-free": "^2.17.0",
+    "@google-cloud/storage": "^7.22.0",
     "@photo-sphere-viewer/autorotate-plugin": "^5.4.4",
     "@photo-sphere-viewer/core": "^5.4.4",
     "@photo-sphere-viewer/visible-range-plugin": "^5.4.4",

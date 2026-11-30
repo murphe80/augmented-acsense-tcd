@@ -1,0 +1,22 @@
+{
+  "url": "https://hadxekyuhdhfnfhsfrcx.supabase.co/storage/v1/object/public/overlays/Overworld_1.svg",
+  "bounds": [
+    [
+      53.3458915634745,
+      -6.24714287637749
+    ],
+    [
+      53.3416423399052,
+      -6.26168888731324
+    ]
+  ],
+  "retrieved": "2026-11-18",
+  "pedestrianFill": "#fff0ad",
+  "buildingSource": "Public Supabase buildings geometry",
+  "width": 2000,
+  "height": 976,
+  "walkableCells": 198593,
+  "clearancePixels": 2,
+  "svgSha256": "bd650a148467caa7cc59d9eebd9772b80a3787980b2ee8fead23de72019a1678",
+  "buildingsSha256": "620220bc35685383465353fabea75baf74e7ab8429e30f95256546bd70429322"
+}

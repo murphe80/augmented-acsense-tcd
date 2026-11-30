@@ -1,10 +1,13 @@
 {
     "version": "0.4.0",
     "scripts": {
-        "dev": "cd acsense-tcd && npx nuxt dev",
+        "dev": "npm --prefix acsense-tcd run dev --",
         "sbcycle": "supabase stop --no-backup && npm update supabase --save-dev && npm run sbstart",
         "sbstart": "supabase start && supabase db reset && tsx supabase/seed_tables.ts && tsx supabase/seed_users.js && tsx supabase/seed_files.js && npm run gentypes",
-        "gentypes": "supabase gen types typescript --local > acsense-tcd/assets/types/supabase_types.gen.ts"
+        "gentypes": "supabase gen types typescript --local > acsense-tcd/assets/types/supabase_types.gen.ts",
+        "data:paths": "python3 utils/data_collection/build_surface_paths.py",
+        "test:data": "python3 -m unittest discover -s tests",
+        "data:routing": "python3 utils/routing/build_network.py"
     },
     "devDependencies": {
         "@supabase/supabase-js": "^2.44.3",

@@ -1,0 +1,16 @@
+{
+  "url": "https://hadxekyuhdhfnfhsfrcx.supabase.co/storage/v1/object/public/overlays/Overworld_1.svg",
+  "bounds": [
+    [
+      53.3458915634745,
+      -6.24714287637749
+    ],
+    [
+      53.3416423399052,
+      -6.26168888731324
+    ]
+  ],
+  "retrieved": "2026-11-18",
+  "pedestrianFill": "#fff0ad",
+  "buildingSource": "Public Supabase buildings geometry"
+}

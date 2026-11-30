@@ -11,12 +11,20 @@
             <div class="modal-content" >
 
                 <div class="modal-header" style="width: 100%;">
-                    <h5 class="modal-title d-flex">Student Space Icons</h5>
+                    <h5 class="modal-title d-flex">Map Legend</h5>
                     <button type="button" class="btn-close d-flex" @click="closeModal()" aria-label="Close"></button>
                 </div>
 
                 <div v-if="spaceIcons" 
                 class="modal-body" style="align-self: baseline; max-height: 70vh; overflow-y: auto;">
+
+                    <section class="mb-4" aria-labelledby="transport-legend-heading">
+                        <h4 id="transport-legend-heading">Transport stops</h4>
+                        <p>Stops within 1 km of campus centre. Select a stop for realtime departures and use “Refresh this stop” for an update.</p>
+                        <p><strong :style="{color: colourBlindMode ? '#004D40' : '#1769aa'}">B · Bus</strong> &nbsp; <strong :style="{color: colourBlindMode ? '#D81B60' : '#8b3d97'}">L · Luas</strong> &nbsp; <strong :style="{color: colourBlindMode ? '#1E88E5' : '#ff0000'}">R · Rail</strong></p>
+                        <p class="small"></p>
+                    </section>
+                    <SurfacePathLegend :colourBlindMode="colourBlindMode" />
 
                     <!-- Welcome text -->
                     <div v-if="welcomeText">
@@ -26,6 +34,7 @@
                     <!-- Show the icons in a 2 columns, with the category name underneath -->
                     <h4>Space Types</h4>
                     <p>There are {{ spaceIcons.length }} categories of student space:</p>
+                    <p v-if="colourBlindMode">Numbers on the map identify these categories; colours are repeated when there are more than four categories.</p>
                     
                     <div class="row">
                         <template v-for="icon, index in spaceIcons">
@@ -33,19 +42,20 @@
                                 <div
                                     class="px-auto d-block">
                                     <img 
-                                    :src="icon.icon" 
+                                    :src="icon.icon"
+                                    :style="colourBlindMode ? {filter: 'grayscale(1)'} : {}"
                                     class="mx-auto d-block border-bottom border-2 border-gray-500 pb-2 mb-2"
                                     style="width: 6rem; height: auto;"/>
-                                    <p class="text-center">{{ icon.category }}</p>
+                                    <p class="text-center"><strong v-if="colourBlindMode">{{ index + 1 }} · </strong>{{ icon.category }}</p>
                                 </div>
                             </div>
                         </template>
                     </div>
 
-                    <div class="row px-4" v-for="spaceType in spaceIcons">
+                    <div class="row px-4" v-for="(spaceType, index) in spaceIcons">
                         <div v-if="spaceType.descriptor?.length>0">
                             <p class="position-relative">
-                                <span class="position-absolute top-50 start-0 translate-middle p-2 border border-dark rounded-circle" :style="{'background-color': spaceType.colour}"> </span>
+                                <span class="position-absolute top-50 start-0 translate-middle p-2 border border-dark rounded-circle" :style="{'background-color': colourBlindMode ? categoryColour(index) : spaceType.colour}"> </span>
                                 <span class="ps-3"><strong>{{ spaceType.category }}</strong></span>
                             </p>
                             <p>{{ spaceType.descriptor }}</p>
@@ -194,8 +204,10 @@
 </template>
 
 <script>
+import { categoryColour } from '~/utils/mapPalette.js';
 export default {
     props:{
+        colourBlindMode: { type: Boolean, default: false },
         displayModal: {
             type: Boolean,
             default: false
@@ -224,6 +236,7 @@ export default {
         }
     },
     methods: {
+        categoryColour,
         closeModal() {
             // If we're in preview mode, do nothing
             if (this.previewMode) {
